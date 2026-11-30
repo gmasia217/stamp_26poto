@@ -18,31 +18,30 @@
 
 :root {
   /* 오페라의 유령 테마 (다크 네이비 & 크림슨 레드 포인트) */
-  --bg: #0b0f19; 
-  --bg2: #141b2d; 
-  --bg3: #1a233a; 
+  --bg: #0b0f19;
+  --bg2: #141b2d;
+  --bg3: #1a233a;
   --bg4: #2a3654;
-  --brd: #2a3654; 
+  --brd: #2a3654;
   --brd2: #475569;
-  
-  --txt: #f8fafc; 
-  --txt2: #cbd5e1; 
-  --txt3: #94a3b8; 
-  --txt4: #64748b; 
+
+  --txt: #f8fafc;
+  --txt2: #cbd5e1;
+  --txt3: #94a3b8;
+  --txt4: #64748b;
   --dim: #64748b;
-  
-  --primary: #e11d48; /* 장미 레드 포인트 */
-  --primary2: #f43f5e; 
-  --primary3: rgba(225, 29, 72, 0.25); 
+
+  --primary: #e11d48;
+  --primary2: #f43f5e;
+  --primary3: rgba(225, 29, 72, 0.25);
   --primary4: rgba(225, 29, 72, 0.12);
-  
-  /* 좌석 히트맵 색상 (레드 계열) */
-  --seat1: #fda4af; 
-  --seat2: #fb7185; 
-  --seat3: #f43f5e; 
-  --seat4: #e11d48; 
+
+  --seat1: #fda4af;
+  --seat2: #fb7185;
+  --seat3: #f43f5e;
+  --seat4: #e11d48;
   --seat5: #9f1239;
-  
+
   --tab-h: 60px;
 }
 
@@ -50,31 +49,29 @@
 body { background:var(--bg); color:var(--txt); font-family:'Pretendard', sans-serif; font-size:14px; overflow-x:hidden; }
 #app { padding-bottom: calc(var(--tab-h) + env(safe-area-inset-bottom, 0px)); }
 
-/* TAB BAR */
 .tab-bar { position:fixed; bottom:0; left:0; width:100%; height:calc(var(--tab-h) + env(safe-area-inset-bottom, 0px)); padding-bottom:env(safe-area-inset-bottom, 0px); background:var(--bg2); border-top:1px solid var(--brd); display:flex; z-index:100; box-shadow: 0 -2px 10px rgba(0,0,0,0.3); }
 .tab-btn { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; background:none; border:none; cursor:pointer; color:var(--txt4); font-size:10px; transition:color 0.2s; font-weight:600;}
 .tab-btn.active { color:var(--primary); }
 .tab-btn .icon { font-size:20px; filter: grayscale(100%) opacity(0.6); transition:all 0.2s; }
 .tab-btn.active .icon { filter: none; transform:scale(1.1); }
 
-/* PAGES & COMMON */
 .page { display:none; padding:16px; animation: fadeIn 0.2s ease; }
 .page.active { display:block; }
 @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+
 .page-title { font-family:'IBM Plex Sans KR', sans-serif; font-size:22px; font-weight:700; color:var(--primary); margin-bottom:16px; letter-spacing:-0.5px; }
 .card { background:var(--bg2); border:1px solid var(--brd); border-radius:12px; padding:16px; margin-bottom:16px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
 .card-title { font-size:14px; color:var(--txt); margin-bottom:12px; font-weight:700; letter-spacing:0.02em; }
 
-/* BUTTONS */
 .btn { background:transparent; border:1px solid var(--brd2); color:var(--txt2); padding:8px 14px; cursor:pointer; font-family:inherit; font-size:13px; border-radius:6px; transition:all 0.2s; font-weight:600; }
 .btn:active { border-color:var(--primary); color:var(--primary); background:var(--primary4); }
 .btn.prim { background:var(--primary); border-color:var(--primary); color:#fff; font-weight:700; box-shadow: 0 4px 10px rgba(225,29,72,0.3); }
 .btn.prim:active { background:var(--primary2); border-color:var(--primary2); }
 .btn.sm { padding:4px 10px; font-size:11px; }
 .btn.ghost { background:transparent; border-color:transparent; color:var(--txt4); }
+
 .flex-between { display:flex; justify-content:space-between; align-items:center; }
 
-/* TABLE (기록 탭 등) */
 .twrap { overflow-x:auto; margin:0 -16px; padding:0 16px; -webkit-overflow-scrolling: touch; }
 table.record-tb { width:max-content; min-width:100%; border-collapse:separate; border-spacing:0; border:1px solid var(--brd); border-left:0; border-top:0; background:var(--bg2); }
 .record-tb th, .record-tb td { padding:10px 8px; border-bottom:1px solid var(--brd); border-right:1px solid var(--brd); text-align:center; white-space:nowrap; font-size:12px; vertical-align:middle; transition: background 0.2s; }
@@ -83,16 +80,14 @@ table.record-tb { width:max-content; min-width:100%; border-collapse:separate; b
 .closest-row td { background-color: var(--primary4) !important; }
 .next-badge { display: inline-block; font-size: 9px; background: var(--primary); color: #fff; padding: 2px 5px; border-radius: 4px; margin-bottom: 4px; font-weight: 800; letter-spacing: 0.5px; }
 
-/* FORMS & MODALS */
 .finput, .fselect { width:100%; background:var(--bg3); border:1px solid var(--brd); color:var(--txt); padding:10px 12px; font-family:inherit; font-size:13px; border-radius:6px; outline:none; transition:border 0.2s; }
 .finput:focus, .fselect:focus { border-color:var(--primary); box-shadow: 0 0 0 2px var(--primary3); }
 .fg { margin-bottom:12px; }
 .flbl { display:block; font-size:12px; color:var(--txt2); margin-bottom:5px; font-weight:700; }
 
-/* OVERLAY & MODAL */
 .overlay { display:none; position:fixed; inset:0; background:rgba(11,15,25,.8); z-index:200; justify-content:center; align-items:flex-end; backdrop-filter: blur(2px); }
 .overlay.show { display:flex; }
-.modal { background:var(--bg2); border-top:3px solid var(--primary); width:100%; max-width:520px; max-height:90vh; overflow-y:auto; padding:24px 20px; border-radius:20px 20px 0 0; animation:slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1); box-shadow: 0 -10px 25px rgba(0,0,0,0.5); }
+.modal { background:var(--bg2); border-top:3px solid var(--primary); width:100%; max-width:520px; max-height:90vh; overflow-y:auto; padding:24px 20px; border-radius:20px 20px 0 0; animation:slideUp 0.3s cubic-bezier(.16,1,.3,1); box-shadow: 0 -10px 25px rgba(0,0,0,0.5); }
 @keyframes slideUp { from { transform:translateY(100%); } to { transform:translateY(0); } }
 
 .overlay.center { align-items:center; padding:20px; z-index:250; }
@@ -108,7 +103,6 @@ table.record-tb { width:max-content; min-width:100%; border-collapse:separate; b
 .btn-ticket { width:36px; height:36px; border-radius:50%; background:var(--bg3); border:1px solid var(--primary); display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all 0.2s; color:var(--primary); }
 .btn-ticket:hover { background:var(--primary4); transform:scale(1.05); }
 
-/* CALENDAR */
 .cal-filter-group { display:flex; align-items:center; gap:8px; margin-bottom:10px; }
 .cal-filter-label { font-size:12px; color:var(--txt2); width:85px; font-weight:700; white-space:nowrap; }
 .cal-filter-btn { background:var(--bg3); border:1px solid var(--brd); color:var(--txt3); padding:4px 10px; border-radius:20px; font-size:12px; cursor:pointer; transition:all 0.2s; font-weight:600; white-space:nowrap; }
@@ -124,7 +118,6 @@ table.record-tb { width:max-content; min-width:100%; border-collapse:separate; b
 .cal-day.today .cal-day-num { color:var(--primary); }
 .cal-day.sun .cal-day-num { color:#f87171; }
 .cal-day.sat .cal-day-num { color:#60a5fa; }
-
 .cs-chip { width:100%; text-align:left; padding:4px; border-radius:4px; margin-top:4px; background:transparent; border:1px solid transparent; }
 .cs-time { font-size:11px; font-weight:800; color:var(--txt); }
 .cs-time::before { content: '• '; color:var(--primary2); }
@@ -135,31 +128,10 @@ table.record-tb { width:max-content; min-width:100%; border-collapse:separate; b
 .cs-chip.booked .cs-cast { color:var(--txt); }
 .cs-chip.unseated { background:var(--bg4); border-color:var(--brd2); }
 
-/* HEATMAP & MINIMAP */
 .heatmap-wrap { width:100%; padding-bottom:15px; }
-.mini-hm-container { 
-  display: block; 
-  overflow-x: auto; 
-  white-space: nowrap; 
-  border: 1px solid var(--brd); 
-  border-radius: 8px; 
-  background: var(--bg2); 
-  -webkit-overflow-scrolling: touch;
-  text-align: center;
-}
-.hm-inner {
-  display: inline-block;
-  min-width: 100%;
-  text-align: center; 
-  padding: 0 20px;
-}
-.zone-col { 
-  display: inline-flex; 
-  flex-direction: column; 
-  gap: 3px; 
-  align-items: flex-start; 
-  text-align: left;
-}
+.mini-hm-container { display: block; overflow-x: auto; white-space: nowrap; border: 1px solid var(--brd); border-radius: 8px; background: var(--bg2); -webkit-overflow-scrolling: touch; text-align: center; }
+.hm-inner { display: inline-block; min-width: 100%; text-align: center; padding: 0 20px; }
+.zone-col { display: inline-flex; flex-direction: column; gap: 3px; align-items: flex-start; text-align: left; }
 
 .seat-row { display:flex; gap:3px; align-items:center; justify-content:center; }
 .row-label { font-size:9px; width:14px; text-align:center; color:var(--txt3); margin-right:4px; font-weight:700; flex-shrink:0; }
@@ -173,9 +145,9 @@ table.record-tb { width:max-content; min-width:100%; border-collapse:separate; b
 .mini-seat-half { width:5px; height:12px; flex-shrink:0; pointer-events:none; }
 .mini-row-label { font-size:8px; width:14px; text-align:center; color:var(--txt4); margin-right:4px; line-height:10px; font-weight:600;}
 
-.seat-cell.v1 { background:var(--seat1); border-color:var(--seat1); } 
+.seat-cell.v1 { background:var(--seat1); border-color:var(--seat1); }
 .seat-cell.v2 { background:var(--seat2); border-color:var(--seat2); }
-.seat-cell.v3 { background:var(--seat3); border-color:var(--seat3); } 
+.seat-cell.v3 { background:var(--seat3); border-color:var(--seat3); }
 .seat-cell.v4 { background:var(--seat4); border-color:var(--seat4); }
 .seat-cell.v5 { background:var(--seat5); border-color:var(--seat5); }
 .seat-cell.hidden, .mini-seat-cell.hidden { background:transparent; border-color:transparent; pointer-events:none; }
@@ -185,34 +157,14 @@ table.record-tb { width:max-content; min-width:100%; border-collapse:separate; b
 .legend-item { display:flex; align-items:center; gap:6px; font-size:11px; color:var(--txt2); font-weight:600; }
 .legend-dot { width:14px; height:14px; border-radius:3px; }
 
-/* Custom Tooltip */
 #custom-tooltip {
-  position: fixed;
-  background: rgba(15, 23, 42, 0.95);
-  color: #fff;
-  padding: 6px 10px;
-  border-radius: 6px;
-  font-size: 11px;
-  font-weight: 600;
-  pointer-events: none;
-  z-index: 1000;
-  display: none;
-  transform: translate(-50%, -100%);
-  margin-top: -8px;
-  white-space: nowrap;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.5);
-  text-align: center;
-  line-height: 1.4;
-  border: 1px solid var(--brd);
+  position: fixed; background: rgba(15, 23, 42, 0.95); color: #fff; padding: 6px 10px; border-radius: 6px;
+  font-size: 11px; font-weight: 600; pointer-events: none; z-index: 1000; display: none;
+  transform: translate(-50%, -100%); margin-top: -8px; white-space: nowrap; box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+  text-align: center; line-height: 1.4; border: 1px solid var(--brd);
 }
 #custom-tooltip::after {
-  content: '';
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  margin-left: -5px;
-  border-width: 5px;
-  border-style: solid;
+  content: ''; position: absolute; top: 100%; left: 50%; margin-left: -5px; border-width: 5px; border-style: solid;
   border-color: rgba(15, 23, 42, 0.95) transparent transparent transparent;
 }
 </style>
@@ -225,25 +177,17 @@ table.record-tb { width:max-content; min-width:100%; border-collapse:separate; b
     <div style="text-align:center; margin-bottom:8px; position:relative;">
       <img src="phantom_logo.png" alt="오페라의 유령" style="height:80px; object-fit:contain;">
     </div>
-    
+
     <div style="display:flex; justify-content:flex-end; align-items:center; margin-bottom:12px;">
       <button class="btn prim sm" onclick="openRecordModal()" style="padding:8px 16px; font-size:13px; border-radius:20px;">+ 회차 추가</button>
     </div>
-    
+
     <div class="twrap">
       <table class="record-tb">
         <thead id="record-thead">
           <tr>
-            <th>날짜</th>
-            <th>시간</th>
-            <th>오페라의 유령</th>
-            <th>크리스틴 다에</th>
-            <th>라울</th>
-            <th>칼롯타 기우디칠리</th>
-            <th>좌석</th>
-            <th>할인</th>
-            <th>이벤트</th>
-            <th>관리</th>
+            <th>날짜</th><th>시간</th><th>오페라의 유령</th><th>크리스틴 다에</th><th>라울</th><th>칼롯타 기우디칠리</th>
+            <th>좌석</th><th>할인</th><th>이벤트</th><th>관리</th>
           </tr>
         </thead>
         <tbody id="record-tbody"></tbody>
@@ -288,8 +232,7 @@ table.record-tb { width:max-content; min-width:100%; border-collapse:separate; b
   <!-- 4. 캐스트 정산 탭 -->
   <div class="page" id="page-stats">
     <div class="page-title">캐스트 정산</div>
-    
-    <!-- 정산 보드 이동 버튼 -->
+
     <button class="btn prim" onclick="location.href='finale.html'" style="width: 100%; margin-bottom: 16px; font-size: 15px; padding: 12px;">
       정산 보드 이미지로 저장하기 📸
     </button>
@@ -356,7 +299,7 @@ table.record-tb { width:max-content; min-width:100%; border-collapse:separate; b
     <div class="page-title" id="rm-title" style="font-size:18px;">회차 기록</div>
     <input type="hidden" id="rm-id">
     <input type="hidden" id="rm-create-time">
-    
+
     <div style="display:flex; gap:10px;">
       <div class="fg" style="flex:1;">
         <label class="flbl">날짜</label>
@@ -369,17 +312,17 @@ table.record-tb { width:max-content; min-width:100%; border-collapse:separate; b
         </select>
       </div>
     </div>
-    
+
     <label class="flbl" style="margin-top:10px; margin-bottom:8px; border-top:1px solid var(--brd); padding-top:16px;">캐스팅 정보</label>
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;" id="rm-cast-container"></div>
-    
+
     <div class="fg" style="margin-top:16px;">
       <label class="flbl">할인 권종</label>
       <select id="rm-disc" class="fselect"></select>
     </div>
-    
+
     <div class="fg">
-      <label class="flbl">좌석 정보 (층 / 구역 / 열 / 번호)</label>
+      <label class="flbl">좌석 정보 (층 / 열 / 번호)</label>
       <div style="display:flex; gap:8px;">
         <select id="rm-zone" class="fselect" style="padding:10px 6px;">
             <option value="">층</option>
@@ -387,13 +330,7 @@ table.record-tb { width:max-content; min-width:100%; border-collapse:separate; b
             <option value="2층">2층</option>
             <option value="3층">3층</option>
         </select>
-        <select id="rm-block" class="fselect" style="padding:10px 6px;">
-            <option value="">구역</option>
-            <option value="A구역">A구역</option>
-            <option value="B구역">B구역</option>
-            <option value="C구역">C구역</option>
-        </select>
-        <input type="text" id="rm-row" class="finput" style="padding:10px 6px; text-transform:uppercase;" placeholder="열(예:5)">
+        <input type="text" id="rm-row" class="finput" style="padding:10px 6px;" placeholder="열(예:5)">
         <input type="number" id="rm-num" class="finput" style="padding:10px 6px;" placeholder="번호" min="1">
       </div>
     </div>
@@ -401,16 +338,16 @@ table.record-tb { width:max-content; min-width:100%; border-collapse:separate; b
     <div class="fg">
       <label class="flbl">예매 내역/티켓 첨부 (선택)</label>
       <div style="font-size:11px; color:var(--txt4); margin-top:-3px; margin-bottom:5px; font-weight:400;">* 첨부된 이미지는 기기 용량 보호를 위해 자동 압축됩니다.</div>
-      <input type="file" id="rm-receipt" accept="image/*" class="finput" style="padding:6px; font-size:12px; text-transform:none;" onchange="handleImageUpload(event)">
+      <input type="file" id="rm-receipt" accept="image/*" class="finput" style="padding:6px; font-size:12px;" onchange="handleImageUpload(event)">
       <div id="rm-receipt-preview" style="margin-top:10px; display:none; position:relative; width:max-content;">
-         <img id="rm-receipt-img" src="" style="max-height:120px; border-radius:6px; border:1px solid var(--brd);">
-         <button type="button" onclick="clearReceipt()" style="position:absolute; top:-8px; right:-8px; background:#ef4444; color:#fff; border:none; border-radius:50%; width:22px; height:22px; font-size:11px; font-weight:bold; cursor:pointer; box-shadow:0 2px 4px rgba(0,0,0,0.2);">✕</button>
+        <img id="rm-receipt-img" src="" style="max-height:120px; border-radius:6px; border:1px solid var(--brd);">
+        <button type="button" onclick="clearReceipt()" style="position:absolute; top:-8px; right:-8px; background:#ef4444; color:#fff; border:none; border-radius:50%; width:22px; height:22px; font-size:11px; font-weight:bold; cursor:pointer; box-shadow:0 2px 4px rgba(0,0,0,0.2);">✕</button>
       </div>
     </div>
 
     <div class="fg">
       <label class="flbl">메모</label>
-      <input type="text" id="rm-memo" class="finput" placeholder="메모를 입력하세요" style="text-transform:none;">
+      <input type="text" id="rm-memo" class="finput" placeholder="메모를 입력하세요">
     </div>
     <div style="display:flex; gap:10px; margin-top:30px;">
       <button class="btn" style="flex:1;" onclick="closeModal('modal-record')">취소</button>
@@ -438,18 +375,18 @@ table.record-tb { width:max-content; min-width:100%; border-collapse:separate; b
       <span class="dt-label">EVENT</span>
       <span id="dt-event" class="dt-value" style="color:var(--primary);"></span>
     </div>
-    
+
     <div class="detail-info-row" id="dt-details-row" style="display:none; margin-bottom:16px;">
       <span class="dt-label">TICKET</span>
       <div class="dt-value">
         <button type="button" class="btn-ticket" onclick="openReceiptViewer()" title="티켓/내역서 보기">
-           <span style="font-size:18px; margin-top:-2px;">🎫</span>
+          <span style="font-size:18px; margin-top:-2px;">🎫</span>
         </button>
       </div>
     </div>
-    
+
     <div id="dt-minimap"></div>
-    
+
     <div style="display:flex; gap:10px; margin-top:24px;">
       <button class="btn" style="flex:1; color:var(--txt);" id="dt-btn-edit">수정</button>
       <button class="btn" style="flex:1; background:#ef4444; color:#fff; font-weight:700; border:none;" id="dt-btn-delete">삭제</button>
@@ -477,8 +414,8 @@ table.record-tb { width:max-content; min-width:100%; border-collapse:separate; b
 <!-- 티켓 뷰어 -->
 <div class="overlay center" id="modal-image-viewer" onclick="if(event.target===this) closeModal('modal-image-viewer')" style="z-index:300;">
   <div style="position:relative; max-width:90vw; max-height:90vh; display:flex; justify-content:center; align-items:center;">
-     <button onclick="closeModal('modal-image-viewer')" style="position:absolute; top:-15px; right:-15px; background:var(--bg2); border:1px solid var(--brd); color:var(--txt); width:36px; height:36px; border-radius:50%; cursor:pointer; font-weight:bold; box-shadow:0 4px 12px rgba(0,0,0,0.5);">✕</button>
-     <img id="viewer-img" src="" style="max-width:100%; max-height:85vh; border-radius:8px; box-shadow:0 10px 30px rgba(0,0,0,0.5); object-fit:contain;">
+    <button onclick="closeModal('modal-image-viewer')" style="position:absolute; top:-15px; right:-15px; background:var(--bg2); border:1px solid var(--brd); color:var(--txt); width:36px; height:36px; border-radius:50%; cursor:pointer; font-weight:bold; box-shadow:0 4px 12px rgba(0,0,0,0.5);">✕</button>
+    <img id="viewer-img" src="" style="max-width:100%; max-height:85vh; border-radius:8px; box-shadow:0 10px 30px rgba(0,0,0,0.5); object-fit:contain;">
   </div>
 </div>
 
@@ -489,16 +426,16 @@ table.record-tb { width:max-content; min-width:100%; border-collapse:separate; b
 const CONFIG = {
   SHOW_NAME: "오페라의 유령",
   STORAGE_KEY: "phantom_tracker_v1",
-  
+
   ROLES: [
     { id: "cast1", label: "오페라의 유령", actors: ["최재림", "전동석", "박강현"] },
     { id: "cast2", label: "크리스틴 다에", actors: ["이해원", "최선호"] },
     { id: "cast3", label: "라울", actors: ["송원근", "김성식"] },
     { id: "cast4", label: "칼롯타 기우디칠리", actors: ["에블린", "한보라"] }
   ],
-  
-  EVENTS: [], 
-  
+
+  EVENTS: [],
+
   DISCOUNTS: [
     { label: "없음", value: "" },
     { label: "타임세일", value: "타임세일" }
@@ -508,68 +445,61 @@ const CONFIG = {
 // 유틸리티 함수
 function range(start, end) {
   let arr = [];
-  for(let i=start; i<=end; i++) arr.push(i);
+  for (let i = start; i <= end; i++) arr.push(i);
   return arr;
 }
 function padLeft(arr, total) { return [...Array(total - arr.length).fill(null), ...arr]; }
 function padRight(arr, total) { return [...arr, ...Array(total - arr.length).fill(null)]; }
 function padBoth(arr, total) {
-  let pad = (total - arr.length) / 2;
-  return [...Array(Math.floor(pad)).fill(null), ...arr, ...Array(Math.ceil(pad)).fill(null)];
+  let diff = total - arr.length;
+  let left = Math.floor(diff / 2);
+  let right = diff - left;
+  return [...Array(left).fill(null), ...arr, ...Array(right).fill(null)];
 }
 function mapToBlock(arr, blockName) {
-  return arr.map(n => n !== null ? { b: blockName, n: n } : null);
-}
-function centerInBlock(arr, targetWidth) {
-  let diff = targetWidth - arr.length;
-  let res = [...arr];
-  let nulls = Math.floor(diff / 2);
-  let needsHalf = diff % 2 !== 0;
-
-  let leftPads = Array(nulls).fill(null);
-  let rightPads = Array(nulls).fill(null);
-  
-  if (needsHalf) res = ['h', ...res, 'h'];
-  return [...leftPads, ...res, ...rightPads];
+  return arr.map(n => (n !== null ? { b: blockName, n: n } : null));
 }
 
-// 극장 좌석표 (블루스퀘어 대극장 기준 세팅)
+// ------------------------------------------------------------
+// 극장 좌석표 (블루스퀘어 우리은행홀 기준 세팅)
+// ------------------------------------------------------------
 const THEATER_ZONES = [
   {
     name: '1층',
     rows: (() => {
       let rows = [];
-      // 1층: 총 23개 열
-      // 각 열별 좌석 번호 범위 (이미지 기준 좌측 A, 중앙 B, 우측 C 블록이 하나의 연속된 번호 체계를 가짐)
+      // 중앙(B)구역: 전체 열 지그재그. 홀수열은 16~31(16석)에 앞에 반칸('h')을 둬서
+      // 짝수열(16~32, 17석, 선행 패딩 없음)의 사이사이에 끼워 넣는다.
       const rowsData = [
-        { id: 1, left: range(8,15), center: range(16,31), right: range(34,41) },
-        { id: 2, left: range(7,15), center: range(16,32), right: range(34,42) },
-        { id: 3, left: range(6,15), center: range(16,32), right: range(34,43) },
-        { id: 4, left: range(6,15), center: range(16,32), right: range(34,43) },
-        { id: 5, left: range(6,15), center: range(16,32), right: range(34,44) },
-        { id: 6, left: range(4,15), center: range(16,32), right: range(34,45) },
-        { id: 7, left: range(3,15), center: range(16,32), right: range(34,46) },
-        { id: 8, left: range(1,15), center: range(16,32), right: range(34,48) },
-        { id: 9, left: range(1,15), center: range(16,32), right: range(34,48) },
-        { id: 10, left: range(1,15), center: range(16,32), right: range(34,48) },
-        { id: 11, left: range(1,15), center: range(16,32), right: range(34,48) },
-        { id: 12, left: range(1,15), center: range(16,32), right: range(34,48) },
-        { id: 13, left: range(1,15), center: range(16,32), right: range(34,48) },
-        { id: 14, left: range(1,15), center: range(16,32), right: range(34,48) },
-        { id: 15, left: range(1,15), center: range(16,32), right: range(34,48) },
-        { id: 16, left: range(1,15), center: range(16,32), right: range(34,48) },
-        { id: 17, left: range(1,15), center: range(16,32), right: range(34,48) },
-        { id: 18, left: range(1,15), center: range(16,32), right: range(34,48) },
-        { id: 19, left: range(1,15), center: range(16,32), right: range(34,48) },
-        { id: 20, left: range(1,15), center: range(16,32), right: range(34,48) },
-        { id: 21, left: range(1,15), center: range(16,32), right: range(34,48) },
-        { id: 22, left: range(1,15), center: range(16,32), right: range(34,48) },
-        { id: 23, left: [], center: [], right: [] } // 23열은 장애인석 등 별도 구역
+        { id: 1,  left: range(8,15),  right: range(34,41) },
+        { id: 2,  left: range(7,15),  right: range(34,42) },
+        { id: 3,  left: range(6,15),  right: range(34,43) },
+        { id: 4,  left: range(6,15),  right: range(34,43) },
+        { id: 5,  left: range(6,15),  right: range(34,44) },
+        { id: 6,  left: range(4,15),  right: range(34,45) },
+        { id: 7,  left: range(3,15),  right: range(34,46) },
+        { id: 8,  left: range(1,15),  right: range(34,48) },
+        { id: 9,  left: range(1,15),  right: range(34,48) },
+        { id: 10, left: range(1,15),  right: range(34,48) },
+        { id: 11, left: range(1,15),  right: range(34,48) },
+        { id: 12, left: range(1,15),  right: range(34,48) },
+        { id: 13, left: range(1,15),  right: range(34,48) },
+        { id: 14, left: range(1,15),  right: range(34,48) },
+        { id: 15, left: range(1,15),  right: range(34,48) },
+        { id: 16, left: range(1,15),  right: range(34,48) },
+        { id: 17, left: range(1,15),  right: range(34,48) },
+        { id: 18, left: range(1,15),  right: range(34,48) },
+        { id: 19, left: range(1,15),  right: range(34,48) },
+        { id: 20, left: range(1,15),  right: range(34,48) },
+        { id: 21, left: range(1,15),  right: range(34,48) },
+        { id: 22, left: range(1,15),  right: range(34,48) }
       ];
-
       rowsData.forEach(rd => {
         let L = mapToBlock(padLeft(rd.left, 15), 'A구역');
-        let C = mapToBlock(padBoth(rd.center, 32), 'B구역');
+        const isOdd = rd.id % 2 === 1;
+        const centerSeats = isOdd ? range(16,31) : range(16,32);
+        const lead = isOdd ? ['h'] : [];
+        let C = [...lead, ...mapToBlock(centerSeats, 'B구역')];
         let R = mapToBlock(padRight(rd.right, 15), 'C구역');
         rows.push({ id: String(rd.id), map: [...L, 'a', ...C, 'a', ...R] });
       });
@@ -580,24 +510,30 @@ const THEATER_ZONES = [
     name: '2층',
     rows: (() => {
       let rows = [];
-      // 2층: 총 10개 열
+      // 중앙(B)구역: 5열까지는 16~31(기준 격자). 6·7열은 5열의 17·18번 사이(=기준+1.5칸)에서
+      // 16번이 시작하는 지그재그. 8~10열은 6·7열의 16·17번 사이(=기준+2.0칸)에서 16번이 시작.
+      // 오른쪽(C)구역은 전 열 공통으로 32번부터 시작(지그재그 없음).
       const rowsData = [
-        { id: 1, left: range(1,15), center: range(16,31), right: range(32,46) },
-        { id: 2, left: range(1,15), center: range(16,31), right: range(32,46) },
-        { id: 3, left: range(1,15), center: range(16,31), right: range(32,46) },
-        { id: 4, left: range(1,15), center: range(16,31), right: range(32,46) },
-        { id: 5, left: range(1,15), center: range(16,31), right: range(32,46) },
-        { id: 6, left: range(3,15), center: range(16,29), right: range(32,46) },
-        { id: 7, left: range(3,15), center: range(16,28), right: range(32,44) },
-        { id: 8, left: range(3,15), center: range(16,28), right: range(32,44) },
-        { id: 9, left: range(3,15), center: range(16,28), right: range(32,44) },
-        { id: 10, left: range(1,15), center: range(16,28), right: range(32,44) }
+        { id: 1,  left: range(1,15), right: range(32,46) },
+        { id: 2,  left: range(1,15), right: range(32,46) },
+        { id: 3,  left: range(1,15), right: range(32,46) },
+        { id: 4,  left: range(1,15), right: range(32,46) },
+        { id: 5,  left: range(1,15), right: range(32,46) },
+        { id: 6,  left: range(3,15), right: range(32,46) },
+        { id: 7,  left: range(3,15), right: range(32,44) },
+        { id: 8,  left: range(3,15), right: range(32,44) },
+        { id: 9,  left: range(3,15), right: range(32,44) },
+        { id: 10, left: range(1,15), right: range(32,44) }
       ];
-
       rowsData.forEach(rd => {
         let L = mapToBlock(padLeft(rd.left, 15), 'A구역');
-        let C = mapToBlock(padBoth(rd.center, 16), 'B구역');
         let R = mapToBlock(padRight(rd.right, 15), 'C구역');
+        let lead, seats;
+        if (rd.id <= 5)      { lead = [];            seats = range(16,31); }
+        else if (rd.id === 6) { lead = [null, 'h'];   seats = range(16,29); }
+        else if (rd.id === 7) { lead = [null, 'h'];   seats = range(16,28); }
+        else                  { lead = [null, null];  seats = range(16,28); } // 8,9,10
+        let C = [...lead, ...mapToBlock(seats, 'B구역')];
         rows.push({ id: String(rd.id), map: [...L, 'a', ...C, 'a', ...R] });
       });
       return rows;
@@ -607,16 +543,17 @@ const THEATER_ZONES = [
     name: '3층',
     rows: (() => {
       let rows = [];
-      // 3층: 총 6개 열
+      // 6열 중앙(B)구역: 5열과 같은 자리에서 17~23까지 배치되고, 5열의 24·25번 자리는 비며,
+      // 5열의 26번 자리에서 24번이 다시 시작해 30번으로 끝난다 (5열과 동일한 16칸 폭, 패딩 없음)
+      const row6Center = [...range(17,23), null, null, ...range(24,30)];
       const rowsData = [
-        { id: 1, left: range(2,16), center: range(17,32), right: range(33,47) },
-        { id: 2, left: range(2,16), center: range(17,32), right: range(33,47) },
-        { id: 3, left: range(5,16), center: range(17,32), right: range(33,44) },
-        { id: 4, left: range(1,16), center: range(17,32), right: range(33,47) },
-        { id: 5, left: range(1,16), center: range(17,32), right: range(33,47) },
-        { id: 6, left: range(1,16), center: range(17,30), right: range(33,48) }
+        { id: 1, left: range(2,16), center: range(17,32),   right: range(33,47) },
+        { id: 2, left: range(2,16), center: range(17,32),   right: range(33,47) },
+        { id: 3, left: range(5,16), center: range(17,32),   right: range(33,44) },
+        { id: 4, left: range(1,16), center: range(17,32),   right: range(33,47) },
+        { id: 5, left: range(1,16), center: range(17,32),   right: range(33,47) },
+        { id: 6, left: range(1,16), center: row6Center,     right: range(33,48) }
       ];
-
       rowsData.forEach(rd => {
         let L = mapToBlock(padLeft(rd.left, 16), 'A구역');
         let C = mapToBlock(padBoth(rd.center, 16), 'B구역');
@@ -628,65 +565,75 @@ const THEATER_ZONES = [
   }
 ];
 
+// 좌석번호만으로 구역(A/B/C)을 자동 판별
+function findSeatBlock(zoneName, rowId, num) {
+  const n = parseInt(num);
+  if (!zoneName || !rowId || isNaN(n)) return '';
+  const z = THEATER_ZONES.find(z => z.name === zoneName);
+  if (!z) return '';
+  const row = z.rows.find(r => r.id === String(rowId));
+  if (!row) return '';
+  const found = row.map.find(c => c && typeof c === 'object' && c.n === n);
+  return found ? found.b : '';
+}
+
 // ============================================================
 // 좌석 툴팁 및 팝업 (관람 회차)
 // ============================================================
 let seatTooltipEl = null;
 function initTooltip() {
-    if(!seatTooltipEl) {
-        seatTooltipEl = document.createElement('div');
-        seatTooltipEl.id = 'custom-tooltip';
-        document.body.appendChild(seatTooltipEl);
-    }
+  if (!seatTooltipEl) {
+    seatTooltipEl = document.createElement('div');
+    seatTooltipEl.id = 'custom-tooltip';
+    document.body.appendChild(seatTooltipEl);
+  }
 }
 function showSeatTooltip(e, text) {
-    initTooltip();
-    seatTooltipEl.innerHTML = text;
-    seatTooltipEl.style.display = 'block';
-    const rect = e.target.getBoundingClientRect();
-    seatTooltipEl.style.left = (rect.left + rect.width / 2) + 'px';
-    seatTooltipEl.style.top = rect.top + 'px';
+  initTooltip();
+  seatTooltipEl.innerHTML = text;
+  seatTooltipEl.style.display = 'block';
+  const rect = e.target.getBoundingClientRect();
+  seatTooltipEl.style.left = (rect.left + rect.width / 2) + 'px';
+  seatTooltipEl.style.top = rect.top + 'px';
 }
-function hideSeatTooltip() {
-    if(seatTooltipEl) seatTooltipEl.style.display = 'none';
-}
+function hideSeatTooltip() { if (seatTooltipEl) seatTooltipEl.style.display = 'none'; }
 
 function openSeatHistoryModal(zone, block, row, num) {
-    hideSeatTooltip();
-    const records = getValidRecords().filter(r => 
-        r.seatZone === zone && 
-        (r.seatBlock || '') === (block || '') && 
-        r.seatRow === row && 
-        r.seatNum === String(num)
-    ).sort((a,b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time));
+  hideSeatTooltip();
+  const records = getValidRecords().filter(r =>
+    r.seatZone === zone &&
+    (r.seatBlock || '') === (block || '') &&
+    r.seatRow === row &&
+    r.seatNum === String(num)
+  ).sort((a,b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time));
 
-    document.getElementById('sh-seat-title').textContent = `${zone} ${block ? block+' ' : ''}${row}열 ${num}번`;
-    
-    let html = '';
-    if(records.length === 0) {
-        html = `<tr><td colspan="6" style="padding:20px; color:var(--txt4);">이 좌석에서의 관람 기록이 없습니다.</td></tr>`;
-    } else {
-        html = records.map(r => `<tr>
-            <td style="font-weight:700; color:var(--txt2);">${r.date.substring(5).replace('-','.')}</td>
-            <td style="color:var(--txt2); font-weight:600;">${r.time}</td>
-            <td style="color:var(--txt2); font-weight:600;">${r.cast1 || '-'}</td>
-            <td style="color:var(--txt2); font-weight:600;">${r.cast2 || '-'}</td>
-            <td style="color:var(--txt2); font-weight:600;">${r.cast3 || '-'}</td>
-            <td style="color:var(--txt2); font-weight:600;">${r.cast4 || '-'}</td>
-        </tr>`).join('');
-    }
-    document.getElementById('sh-tbody').innerHTML = html;
-    openModal('modal-seat-history');
+  document.getElementById('sh-seat-title').textContent = `${zone} ${row}열 ${num}번`;
+
+  let html = '';
+  if (records.length === 0) {
+    html = `<tr><td colspan="6" style="padding:20px; color:var(--txt4);">이 좌석에서의 관람 기록이 없습니다.</td></tr>`;
+  } else {
+    html = records.map(r => `<tr>
+      <td style="font-weight:700; color:var(--txt2);">${r.date.substring(5).replace('-',' ')}</td>
+      <td style="color:var(--txt2); font-weight:600;">${r.time}</td>
+      <td style="color:var(--txt2); font-weight:600;">${r.cast1 || '-'}</td>
+      <td style="color:var(--txt2); font-weight:600;">${r.cast2 || '-'}</td>
+      <td style="color:var(--txt2); font-weight:600;">${r.cast3 || '-'}</td>
+      <td style="color:var(--txt2); font-weight:600;">${r.cast4 || '-'}</td>
+    </tr>`).join('');
+  }
+  document.getElementById('sh-tbody').innerHTML = html;
+  openModal('modal-seat-history');
 }
 
 function centerScrollContainers() {
-    setTimeout(() => {
-        document.querySelectorAll('.mini-hm-container').forEach(el => {
-            if (el.scrollWidth > el.clientWidth) {
-                el.scrollLeft = (el.scrollWidth - el.clientWidth) / 2;
-            }
-        });
-    }, 50);
+  setTimeout(() => {
+    document.querySelectorAll('.mini-hm-container').forEach(el => {
+      if (el.scrollWidth > el.clientWidth) {
+        el.scrollLeft = (el.scrollWidth - el.clientWidth) / 2;
+      }
+    });
+  }, 50);
 }
 
 // ============================================================
@@ -701,13 +648,13 @@ let currentViewReceipt = "";
 
 function loadState() {
   const saved = localStorage.getItem(CONFIG.STORAGE_KEY);
-  if(saved) {
+  if (saved) {
     const parsed = JSON.parse(saved);
     state.records = parsed.records || [];
     if (parsed.schedule && parsed.schedule.length > 0) state.schedule = parsed.schedule;
+    if (parsed.events) state.events = parsed.events;
   }
 }
-
 function saveState() { localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(state)); }
 function uuid() { return Math.random().toString(36).substr(2, 9); }
 function todayStr() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
@@ -720,11 +667,11 @@ function switchTab(tabId, btnEl) {
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
   document.getElementById('page-' + tabId).classList.add('active');
   btnEl.classList.add('active');
-  
-  if(tabId === 'record') renderRecords();
-  if(tabId === 'calendar') { renderCalFilters(); renderCalendar(); }
-  if(tabId === 'seat') { renderSeatStats(); centerScrollContainers(); }
-  if(tabId === 'stats') { renderActorStats(); renderPairStats(); }
+
+  if (tabId === 'record') renderRecords();
+  if (tabId === 'calendar') { renderCalFilters(); renderCalendar(); }
+  if (tabId === 'seat') { renderSeatStats(); centerScrollContainers(); }
+  if (tabId === 'stats') { renderActorStats(); renderPairStats(); }
 }
 function openModal(id) { document.getElementById(id).classList.add('show'); }
 function closeModal(id) { document.getElementById(id).classList.remove('show'); }
@@ -739,7 +686,8 @@ function handleImageUpload(e) {
     const img = new Image();
     img.onload = function() {
       const canvas = document.createElement('canvas');
-      const MAX_WIDTH = 800; 
+      const MAX_WIDTH = 800;
+
       let width = img.width;
       let height = img.height;
 
@@ -752,12 +700,13 @@ function handleImageUpload(e) {
       const ctx = canvas.getContext('2d');
       ctx.drawImage(img, 0, 0, width, height);
 
-      currentReceiptBase64 = canvas.toDataURL('image/jpeg', 0.7); 
+      currentReceiptBase64 = canvas.toDataURL('image/jpeg', 0.7);
+
       document.getElementById('rm-receipt-img').src = currentReceiptBase64;
       document.getElementById('rm-receipt-preview').style.display = 'block';
-    }
+    };
     img.src = event.target.result;
-  }
+  };
   reader.readAsDataURL(file);
 }
 
@@ -768,7 +717,7 @@ function clearReceipt() {
 }
 
 function openReceiptViewer() {
-  if(!currentViewReceipt) return;
+  if (!currentViewReceipt) return;
   document.getElementById('viewer-img').src = currentViewReceipt;
   openModal('modal-image-viewer');
 }
@@ -779,26 +728,30 @@ const getEventName = (d) => {
 };
 
 // ============================================================
-// 4. TAB 1: RECORD 
+// 4. TAB 1: RECORD
 // ============================================================
+function seatLabel(r) {
+  // "1층 n열 nn번" 형식 (구역 표기 없음)
+  if (r.seatZone && r.seatRow !== "" && r.seatNum !== "") return `${r.seatZone} ${r.seatRow}열 ${r.seatNum}번`;
+  if (r.seatZone && r.seatRow !== "") return `${r.seatZone} ${r.seatRow}열`;
+  if (r.seatZone) return `${r.seatZone}`;
+  return '-';
+}
+
 function renderRecords() {
   let sorted = [...state.records].sort((a,b) => {
     return a.date.localeCompare(b.date) || a.time.localeCompare(b.time) || (a.createTime || 0) - (b.createTime || 0);
   });
-  
+
   const todayD = todayStr();
   const closestRecord = sorted.find(r => r.date >= todayD);
   const closestId = closestRecord ? closestRecord.id : null;
 
   let tbHtml = sorted.map(r => {
-    let seatStr = '-';
-    if (r.seatZone && r.seatRow !== "" && r.seatNum !== "") seatStr = `${r.seatZone} ${r.seatBlock ? r.seatBlock+' ' : ''}${r.seatRow}열 ${r.seatNum}번`;
-    else if (r.seatZone && r.seatRow !== "") seatStr = `${r.seatZone} ${r.seatBlock ? r.seatBlock+' ' : ''}${r.seatRow}열`;
-    else if (r.seatZone) seatStr = `${r.seatZone} ${r.seatBlock || ''}`.trim();
-
+    const seatStr = seatLabel(r);
     const dispDisc = r.discount || '-';
     const evName = getEventName(r.date);
-    
+
     const isClosest = (r.id === closestId);
     const rowClass = isClosest ? 'hover-row closest-row' : 'hover-row';
     const badgeHtml = isClosest ? `<div class="next-badge">NEXT</div>` : '';
@@ -807,7 +760,7 @@ function renderRecords() {
       <td onclick="openDetailModal('${r.id}')" style="cursor:pointer; text-decoration:underline; text-underline-offset:2px; color:var(--txt); font-weight:700;">
         <div style="display:flex; flex-direction:column; align-items:center;">
           ${badgeHtml}
-          <div>${r.date.substring(5).replace('-','.')}</div>
+          <div>${r.date.substring(5).replace('-',' ')}</div>
         </div>
       </td>
       <td><div style="font-weight:600;">${r.time}</div></td>
@@ -826,8 +779,8 @@ function renderRecords() {
       </td>
     </tr>`;
   }).join('');
-  
-  if(!tbHtml) tbHtml = `<tr><td colspan="10" style="padding:60px 0; color:var(--txt4); font-size:14px;">관극 기록이 없습니다</td></tr>`;
+
+  if (!tbHtml) tbHtml = `<tr><td colspan="10" style="padding:60px 0; color:var(--txt4); font-size:14px;">관극 기록이 없습니다</td></tr>`;
   document.getElementById('record-tbody').innerHTML = tbHtml;
 }
 
@@ -842,19 +795,19 @@ function initRecordForm() {
     </div>
   `).join('');
   document.getElementById('rm-disc').innerHTML = CONFIG.DISCOUNTS.map(d => `<option value="${d.value}">${d.label}</option>`).join('');
-  
+
   const p1 = document.getElementById('pair-role1');
   const p2 = document.getElementById('pair-role2');
   let roleOptions = CONFIG.ROLES.map((role, idx) => `<option value="cast${idx+1}">${role.label.split(' ')[0]}</option>`).join('');
-  if(p1) { p1.innerHTML = roleOptions; p1.value = "cast1"; }
-  if(p2) { p2.innerHTML = roleOptions; p2.value = "cast2"; }
+  if (p1) { p1.innerHTML = roleOptions; p1.value = "cast1"; }
+  if (p2) { p2.innerHTML = roleOptions; p2.value = "cast2"; }
 }
 
 function autoFillCasting() {
   const date = document.getElementById('rm-date').value;
   const timeSelect = document.getElementById('rm-time');
   if (!date || !state.schedule) return;
-  
+
   const matches = state.schedule.filter(s => s.date === date);
   if (matches.length > 0) {
     const cur = timeSelect.value;
@@ -864,11 +817,11 @@ function autoFillCasting() {
       o.value = s.time; o.textContent = s.time;
       timeSelect.appendChild(o);
     });
-    
+
     const setCasts = (m) => {
-      for(let i=1; i<=4; i++) {
+      for (let i=1; i<=4; i++) {
         const el = document.getElementById(`rm-cast${i}`);
-        if(el) el.value = m[`cast${i}`] || '';
+        if (el) el.value = m[`cast${i}`] || '';
       }
     };
 
@@ -891,9 +844,9 @@ function onTimeChange() {
   if (!date || !time || !state.schedule) return;
   const m = state.schedule.find(s => s.date === date && s.time === time);
   if (m) {
-    for(let i=1; i<=4; i++) {
+    for (let i=1; i<=4; i++) {
       const el = document.getElementById(`rm-cast${i}`);
-      if(el) el.value = m[`cast${i}`] || '';
+      if (el) el.value = m[`cast${i}`] || '';
     }
   }
 }
@@ -901,18 +854,18 @@ function onTimeChange() {
 function openRecordModal(date = '', isEdit = false) {
   document.getElementById('rm-title').textContent = "회차 기록 추가";
   document.getElementById('rm-id').value = "";
-  document.getElementById('rm-create-time').value = Date.now(); 
+  document.getElementById('rm-create-time').value = Date.now();
+
   document.getElementById('rm-date').value = date || todayStr();
-  
+
   if (!isEdit) autoFillCasting();
 
   document.getElementById('rm-disc').value = "";
   document.getElementById('rm-zone').value = "";
-  document.getElementById('rm-block').value = "";
   document.getElementById('rm-row').value = "";
   document.getElementById('rm-num').value = "";
   document.getElementById('rm-memo').value = "";
-  
+
   clearReceipt();
   openModal('modal-record');
 }
@@ -921,32 +874,38 @@ function saveRecord() {
   const id = document.getElementById('rm-id').value || uuid();
   const cTime = document.getElementById('rm-create-time').value;
 
+  const seatZone = document.getElementById('rm-zone').value;
+  const seatRow = document.getElementById('rm-row').value.toUpperCase();
+  const seatNum = document.getElementById('rm-num').value;
+
   const record = {
     id: id,
     createTime: parseInt(cTime) || Date.now(),
     date: document.getElementById('rm-date').value,
     time: document.getElementById('rm-time').value,
     discount: document.getElementById('rm-disc').value,
-    seatZone: document.getElementById('rm-zone').value,
-    seatBlock: document.getElementById('rm-block').value,
-    seatRow: document.getElementById('rm-row').value.toUpperCase(),
-    seatNum: document.getElementById('rm-num').value,
+    seatZone: seatZone,
+    seatBlock: findSeatBlock(seatZone, seatRow, seatNum),
+    seatRow: seatRow,
+    seatNum: seatNum,
     receipt: currentReceiptBase64,
     memo: document.getElementById('rm-memo').value
   };
 
-  for(let i=1; i<=4; i++) {
-      record[`cast${i}`] = document.getElementById(`rm-cast${i}`).value;
+  for (let i=1; i<=4; i++) {
+    record[`cast${i}`] = document.getElementById(`rm-cast${i}`).value;
   }
 
   const existingIdx = state.records.findIndex(r => r.id === id);
-  if(existingIdx >= 0) state.records[existingIdx] = record;
+  if (existingIdx >= 0) state.records[existingIdx] = record;
   else state.records.push(record);
 
-  saveState(); 
-  closeModal('modal-record'); 
-  renderRecords(); 
-  renderCalendar(); 
+  saveState();
+
+  closeModal('modal-record');
+
+  renderRecords();
+  renderCalendar();
   renderSeatStats();
   renderActorStats();
   renderPairStats();
@@ -954,30 +913,29 @@ function saveRecord() {
 
 function editRecord(id) {
   const r = state.records.find(x => x.id === id);
-  if(!r) return;
-  
+  if (!r) return;
+
   openRecordModal('', true);
   document.getElementById('rm-title').textContent = "회차 기록 수정";
   document.getElementById('rm-id').value = r.id;
   document.getElementById('rm-create-time').value = r.createTime || Date.now();
   document.getElementById('rm-date').value = r.date;
-  
+
   autoFillCasting();
   const timeSelect = document.getElementById('rm-time');
   if (!timeSelect.querySelector(`option[value="${r.time}"]`)) {
     timeSelect.innerHTML += `<option value="${r.time}">${r.time}</option>`;
   }
-  
+
   document.getElementById('rm-time').value = r.time || '';
-  
-  for(let i=1; i<=4; i++) {
-      const el = document.getElementById(`rm-cast${i}`);
-      if(el) el.value = r[`cast${i}`] || '';
+
+  for (let i=1; i<=4; i++) {
+    const el = document.getElementById(`rm-cast${i}`);
+    if (el) el.value = r[`cast${i}`] || '';
   }
-  
+
   document.getElementById('rm-disc').value = r.discount || '';
   document.getElementById('rm-zone').value = r.seatZone || "";
-  document.getElementById('rm-block').value = r.seatBlock || "";
   document.getElementById('rm-row').value = r.seatRow || "";
   document.getElementById('rm-num').value = r.seatNum || "";
   document.getElementById('rm-memo').value = r.memo || "";
@@ -992,12 +950,13 @@ function editRecord(id) {
 }
 
 function deleteRecord(id) {
-  if(confirm("기록을 삭제하시겠습니까?")) {
+  if (confirm("기록을 삭제하시겠습니까?")) {
     state.records = state.records.filter(r => r.id !== id);
-    saveState(); 
-    renderRecords(); 
-    renderCalendar(); 
-    renderSeatStats(); 
+    saveState();
+
+    renderRecords();
+    renderCalendar();
+    renderSeatStats();
     renderActorStats();
     renderPairStats();
   }
@@ -1006,28 +965,21 @@ function deleteRecord(id) {
 // 상세 정보 팝업
 function openDetailModal(id) {
   const r = state.records.find(x => x.id === id);
-  if(!r) return;
+  if (!r) return;
 
   const d = new Date(r.date + 'T00:00:00');
   const dow = ['일','월','화','수','목','금','토'][d.getDay()];
-  
+
   document.getElementById('dt-title').textContent = `${r.date} (${dow}) ${r.time}`;
-  
+
   let casts = [];
-  for(let i=1; i<=4; i++) {
-      if(r[`cast${i}`]) casts.push(r[`cast${i}`]);
+  for (let i=1; i<=4; i++) {
+    if (r[`cast${i}`]) casts.push(r[`cast${i}`]);
   }
   document.getElementById('dt-cast').innerHTML = casts.length > 0 ? casts.join(' <span style="color:var(--brd2);">|</span> ') : '-';
-  
-  let seatStr = '-';
-  if (r.seatZone) {
-    seatStr = `${r.seatZone}`;
-    if (r.seatBlock) seatStr += ` ${r.seatBlock}`;
-    if (r.seatRow != null && r.seatRow !== "") seatStr += ` ${r.seatRow}열`;
-    if (r.seatNum != null && r.seatNum !== "") seatStr += ` ${r.seatNum}번`;
-  }
-  document.getElementById('dt-seat').textContent = seatStr;
-  
+
+  document.getElementById('dt-seat').textContent = seatLabel(r);
+
   const detailsRow = document.getElementById('dt-details-row');
   if (r.receipt) {
     currentViewReceipt = r.receipt;
@@ -1057,7 +1009,7 @@ function openDetailModal(id) {
 
 function renderMiniMap(selZone, selBlock, selRow, selNum) {
   if (THEATER_ZONES.length === 0) return '';
-  
+
   let hmHtml = '';
   THEATER_ZONES.forEach(z => {
     hmHtml += `<div style="margin-bottom:10px;">`;
@@ -1065,19 +1017,19 @@ function renderMiniMap(selZone, selBlock, selRow, selNum) {
     hmHtml += `<div class="mini-hm-container" style="margin:0; padding:15px 0;">`;
     hmHtml += `<div class="hm-inner">`;
     hmHtml += `<div class="zone-col" style="gap:2px;">`;
-    
+
     z.rows.forEach(rowInfo => {
       hmHtml += `<div class="mini-seat-row"><div class="mini-row-label">${rowInfo.id}</div>`;
       rowInfo.map.forEach(colObj => {
         if (colObj === 'a') {
-           hmHtml += `<div class="mini-seat-aisle"></div>`;
+          hmHtml += `<div class="mini-seat-aisle"></div>`;
         } else if (colObj === 'h') {
-           hmHtml += `<div class="mini-seat-half"></div>`;
+          hmHtml += `<div class="mini-seat-half"></div>`;
         } else if (colObj === null) {
-           hmHtml += `<div class="mini-seat-cell hidden"></div>`;
+          hmHtml += `<div class="mini-seat-cell hidden"></div>`;
         } else {
-           const isSel = (z.name === selZone && (selBlock==='' || colObj.b === selBlock) && rowInfo.id === selRow && colObj.n === selNum);
-           hmHtml += `<div class="mini-seat-cell ${isSel ? 'highlight' : ''}"></div>`;
+          const isSel = (z.name === selZone && colObj.b === selBlock && rowInfo.id === selRow && colObj.n === selNum);
+          hmHtml += `<div class="mini-seat-cell ${isSel ? 'highlight' : ''}"></div>`;
         }
       });
       hmHtml += `</div>`;
@@ -1088,15 +1040,15 @@ function renderMiniMap(selZone, selBlock, selRow, selNum) {
 }
 
 // ============================================================
-// 5. TAB 2: CALENDAR 
+// 5. TAB 2: CALENDAR
 // ============================================================
 let curYear = new Date().getFullYear();
-let curMonth = new Date().getMonth(); 
+let curMonth = new Date().getMonth();
 
 function changeMonth(diff) {
   curMonth += diff;
-  if(curMonth > 11) { curMonth = 0; curYear++; }
-  if(curMonth < 0) { curMonth = 11; curYear--; }
+  if (curMonth > 11) { curMonth = 0; curYear++; }
+  if (curMonth < 0) { curMonth = 11; curYear--; }
   renderCalendar();
 }
 
@@ -1121,19 +1073,19 @@ function toggleCalFilter(roleKey, actor) {
   const idx = calFilters[roleKey].indexOf(actor);
   if (idx > -1) calFilters[roleKey].splice(idx, 1);
   else calFilters[roleKey].push(actor);
-  renderCalFilters(); 
+  renderCalFilters();
 }
 
 function applyCalFilter() { renderCalendar(); }
-function resetCalFilter() { 
+function resetCalFilter() {
   calFilters = {};
   CONFIG.ROLES.forEach((r, idx) => { calFilters[`cast${idx+1}`] = []; });
-  renderCalFilters(); renderCalendar(); 
+  renderCalFilters(); renderCalendar();
 }
 
 function renderCalendar() {
   document.getElementById('cal-month-title').textContent = `${curYear}년 ${curMonth+1}월`;
-  
+
   const firstDay = new Date(curYear, curMonth, 1).getDay();
   const daysInMonth = new Date(curYear, curMonth+1, 0).getDate();
   const totalCells = firstDay + daysInMonth;
@@ -1144,17 +1096,17 @@ function renderCalendar() {
 
   const evts = state.events && state.events.length ? state.events : [];
   const segments = [];
-  
-  evts.forEach(ev => { 
+
+  evts.forEach(ev => {
     if (ev.endDate < monthStart || ev.startDate > monthEnd) return;
     const clampedStart = ev.startDate < monthStart ? monthStart : ev.startDate;
-    const clampedEnd   = ev.endDate   > monthEnd   ? monthEnd   : ev.endDate;
+    const clampedEnd = ev.endDate > monthEnd ? monthEnd : ev.endDate;
     const startCell = firstDay + parseInt(clampedStart.slice(8)) - 1;
-    const endCell   = firstDay + parseInt(clampedEnd.slice(8))   - 1;
-    
+    const endCell = firstDay + parseInt(clampedEnd.slice(8)) - 1;
+
     for (let w = Math.floor(startCell/7); w <= Math.floor(endCell/7); w++) {
       const sc = Math.max(startCell, w*7) % 7;
-      const ec = Math.min(endCell,   w*7+6) % 7;
+      const ec = Math.min(endCell, w*7+6) % 7;
       const used = segments.filter(s => s.week === w);
       let row = 0;
       while (row < 3) {
@@ -1169,76 +1121,75 @@ function renderCalendar() {
   const dow = ['일','월','화','수','목','금','토'];
   let html = `<div class="cal-grid">`;
   dow.forEach(d => html += `<div class="cal-dow">${d}</div>`);
-  html += `</div>`; 
-  
+  html += `</div>`;
+
   const isAnyFilterActive = Object.values(calFilters).some(arr => arr.length > 0);
 
-  for(let w=0; w<weeks; w++) {
+  for (let w=0; w<weeks; w++) {
     const wSegs = segments.filter(s => s.week === w);
     const maxRow = wSegs.length ? Math.max(...wSegs.map(s => s.row)) + 1 : 0;
-    const evHeight = maxRow * 18; 
+    const evHeight = maxRow * 18;
 
     html += `<div class="cal-grid" style="margin-top:-1px;">`;
-    for(let col=0; col<7; col++) {
+    for (let col=0; col<7; col++) {
       const cell = w * 7 + col;
       const day = cell - firstDay + 1;
-      
-      if(cell < firstDay || day > daysInMonth) {
+
+      if (cell < firstDay || day > daysInMonth) {
         html += `<div class="cal-day empty"></div>`;
         continue;
       }
-      
+
       const dateStr = `${monthStr}-${String(day).padStart(2,'0')}`;
       const isToday = dateStr === todayStr();
       const isSun = new Date(curYear, curMonth, day).getDay() === 0;
       const isSat = new Date(curYear, curMonth, day).getDay() === 6;
-      
+
       let dayItems = [];
       (state.schedule || []).filter(s => s.date === dateStr).forEach(s => {
         let item = { time: s.time, isBooked: false, records: [] };
-        for(let i=1; i<=4; i++) item[`cast${i}`] = s[`cast${i}`];
+        for (let i=1; i<=4; i++) item[`cast${i}`] = s[`cast${i}`];
         dayItems.push(item);
       });
-      
+
       state.records.filter(r => r.date === dateStr).forEach(r => {
         let existing = dayItems.find(i => i.time === r.time);
-        if (existing) { 
-            existing.records.push(r);
-            for(let i=1; i<=4; i++) existing[`cast${i}`] = r[`cast${i}`];
-        } else { 
-            let item = { time: r.time, isBooked: false, records: [r] };
-            for(let i=1; i<=4; i++) item[`cast${i}`] = r[`cast${i}`];
-            dayItems.push(item); 
+        if (existing) {
+          existing.records.push(r);
+          for (let i=1; i<=4; i++) existing[`cast${i}`] = r[`cast${i}`];
+        } else {
+          let item = { time: r.time, isBooked: false, records: [r] };
+          for (let i=1; i<=4; i++) item[`cast${i}`] = r[`cast${i}`];
+          dayItems.push(item);
         }
       });
 
       dayItems = dayItems.filter(i => {
-         let keepForRecord = true;
-         if (i.records && i.records.length > 0) {
-            i.isBooked = true;
-            const hasSeat = i.records.some(r => r.seatZone && r.seatZone.trim() !== "");
-            i.isUnseated = !hasSeat; 
-         } else {
-            const inSchedule = state.schedule && state.schedule.some(s => s.date === dateStr && s.time === i.time);
-            if (!inSchedule) keepForRecord = false;
-         }
-         
-         if (!keepForRecord) return false;
+        let keepForRecord = true;
+        if (i.records && i.records.length > 0) {
+          i.isBooked = true;
+          const hasSeat = i.records.some(r => r.seatZone && r.seatZone.trim() !== "");
+          i.isUnseated = !hasSeat;
+        } else {
+          const inSchedule = state.schedule && state.schedule.some(s => s.date === dateStr && s.time === i.time);
+          if (!inSchedule) keepForRecord = false;
+        }
 
-         if (isAnyFilterActive) {
-           let matchCount = 0;
-           let activeRoleCount = 0;
-           Object.keys(calFilters).forEach((roleKey, idx) => {
-             const selectedActors = calFilters[roleKey];
-             if (selectedActors.length > 0) {
-               activeRoleCount++;
-               const currentCast = i[`cast${idx + 1}`];
-               if (currentCast && selectedActors.includes(currentCast)) matchCount++;
-             }
-           });
-           if (matchCount < activeRoleCount) return false; 
-         }
-         return true;
+        if (!keepForRecord) return false;
+        if (isAnyFilterActive) {
+          let matchCount = 0;
+          let activeRoleCount = 0;
+          Object.keys(calFilters).forEach((roleKey, idx) => {
+            const selectedActors = calFilters[roleKey];
+            if (selectedActors.length > 0) {
+              activeRoleCount++;
+              const currentCast = i[`cast${idx + 1}`];
+              if (currentCast && selectedActors.includes(currentCast)) matchCount++;
+            }
+          });
+          if (matchCount < activeRoleCount) return false;
+        }
+        return true;
       });
 
       dayItems.sort((a,b) => a.time.localeCompare(b.time));
@@ -1246,8 +1197,8 @@ function renderCalendar() {
       let chipsHtml = dayItems.map(i => {
         let cls = i.isBooked ? (i.isUnseated ? 'unseated' : 'booked') : '';
         let casts = [];
-        for(let c=1; c<=4; c++) if(i[`cast${c}`]) casts.push(i[`cast${c}`]);
-        
+        for (let c=1; c<=4; c++) if (i[`cast${c}`]) casts.push(i[`cast${c}`]);
+
         return `<div class="cs-chip ${cls}">
           <div class="cs-time">${i.time}</div>
           <div class="cs-cast">${casts.length > 0 ? casts.join('·') : '-'}</div>
@@ -1266,7 +1217,7 @@ function renderCalendar() {
       for (let row = 0; row < maxRow; row++) {
         html += `<div style="position:relative; height:16px; margin-bottom:2px;">`;
         wSegs.filter(s => s.row === row).forEach(s => {
-          const leftPct  = (s.startCol / 7 * 100).toFixed(2);
+          const leftPct = (s.startCol / 7 * 100).toFixed(2);
           const widthPct = ((s.endCol - s.startCol + 1) / 7 * 100).toFixed(2);
           const clickAction = s.url ? `onclick="window.open('${s.url}', '_blank'); event.stopPropagation();"` : '';
           const pointerStyle = s.url ? 'pointer-events:auto; cursor:pointer;' : 'pointer-events:auto;';
@@ -1311,19 +1262,19 @@ function getValidRecords() {
 
 function renderActorStats() {
   const validRecords = getValidRecords();
-  
+
   let actorStatsHtml = `<tr>
     <th style="width:30%;">배역</th>
     <th style="width:40%;">배우</th>
     <th style="width:30%;">관람 횟수</th>
   </tr>`;
-  
+
   CONFIG.ROLES.forEach((role, idx) => {
     const castKey = `cast${idx+1}`;
     role.actors.forEach((actor, aIdx) => {
       const myCnt = validRecords.filter(r => r[castKey] === actor).length;
       const totalCnt = (state.schedule || []).filter(s => s[castKey] === actor).length;
-      
+
       actorStatsHtml += `<tr>`;
       if (aIdx === 0) actorStatsHtml += `<td rowspan="${role.actors.length}" style="font-weight:700; color:var(--txt); vertical-align:middle; background:var(--bg3); border-right:1px solid var(--brd);">${role.label}</td>`;
       actorStatsHtml += `<td style="font-weight:600; color:var(--txt2);">${actor}</td>
@@ -1339,46 +1290,46 @@ function renderActorStats() {
 function renderPairStats() {
   const r1Key = document.getElementById('pair-role1').value;
   const r2Key = document.getElementById('pair-role2').value;
-  
-  if(!r1Key || !r2Key || r1Key === r2Key) {
-      document.getElementById('stats-pairs').innerHTML = `<tr><td style="padding:20px; color:var(--txt4);">서로 다른 배역을 선택해주세요.</td></tr>`;
-      return;
+
+  if (!r1Key || !r2Key || r1Key === r2Key) {
+    document.getElementById('stats-pairs').innerHTML = `<tr><td style="padding:20px; color:var(--txt4);">서로 다른 배역을 선택해주세요.</td></tr>`;
+    return;
   }
-  
+
   const role1 = CONFIG.ROLES.find(r => r.id === r1Key);
   const role2 = CONFIG.ROLES.find(r => r.id === r2Key);
-  
+
   const validRecords = getValidRecords();
   let pairsHtml = `<tr>
     <th style="width:70%;">페어 (${role1.label} X ${role2.label})</th>
     <th style="width:30%;">관람 횟수</th>
   </tr>`;
-  
+
   let pairData = [];
   role1.actors.forEach(act1 => {
-      role2.actors.forEach(act2 => {
-          const totalCnt = (state.schedule || []).filter(s => s[r1Key] === act1 && s[r2Key] === act2).length;
-          if(totalCnt > 0) {
-              const myCnt = validRecords.filter(r => r[r1Key] === act1 && r[r2Key] === act2).length;
-              pairData.push({ pairName: `${act1} X ${act2}`, myCnt, totalCnt });
-          }
-      });
+    role2.actors.forEach(act2 => {
+      const totalCnt = (state.schedule || []).filter(s => s[r1Key] === act1 && s[r2Key] === act2).length;
+      if (totalCnt > 0) {
+        const myCnt = validRecords.filter(r => r[r1Key] === act1 && r[r2Key] === act2).length;
+        pairData.push({ pairName: `${act1} X ${act2}`, myCnt, totalCnt });
+      }
+    });
   });
-  
+
   pairData.sort((a,b) => b.myCnt - a.myCnt);
-  
-  if(pairData.length === 0) {
-      pairsHtml += `<tr><td colspan="2" style="padding:20px; color:var(--txt4);">스케줄에 해당 페어 조합이 없습니다.</td></tr>`;
+
+  if (pairData.length === 0) {
+    pairsHtml += `<tr><td colspan="2" style="padding:20px; color:var(--txt4);">스케줄에 해당 페어 조합이 없습니다.</td></tr>`;
   } else {
-      pairData.forEach(p => {
-          pairsHtml += `<tr>
-            <td style="font-weight:600; color:var(--txt2);">${p.pairName}</td>
-            <td>
-              <span style="color:var(--primary); font-weight:700; font-size:14px;">${p.myCnt}</span>
-              <span style="color:var(--txt4); font-weight:400; font-size:11px;"> / ${p.totalCnt}</span>
-            </td>
-          </tr>`;
-      });
+    pairData.forEach(p => {
+      pairsHtml += `<tr>
+        <td style="font-weight:600; color:var(--txt2);">${p.pairName}</td>
+        <td>
+          <span style="color:var(--primary); font-weight:700; font-size:14px;">${p.myCnt}</span>
+          <span style="color:var(--txt4); font-weight:400; font-size:11px;"> / ${p.totalCnt}</span>
+        </td>
+      </tr>`;
+    });
   }
   document.getElementById('stats-pairs').innerHTML = pairsHtml;
 }
@@ -1386,60 +1337,60 @@ function renderPairStats() {
 function renderSeatStats() {
   const validRecords = getValidRecords();
   let seatMap = {};
-  
+
   validRecords.forEach(r => {
-    if(r.seatZone && r.seatRow !== "" && r.seatNum !== "") {
+    if (r.seatZone && r.seatRow !== "" && r.seatNum !== "") {
       const k = `${r.seatZone}-${r.seatBlock || ''}-${r.seatRow.toUpperCase()}-${r.seatNum}`;
       seatMap[k] = (seatMap[k] || 0) + 1;
     }
   });
 
   const getHeatClass = (cnt) => {
-    if(cnt >= 5) return 'v5';
-    if(cnt >= 4) return 'v4';
-    if(cnt >= 3) return 'v3';
-    if(cnt >= 2) return 'v2';
-    if(cnt >= 1) return 'v1';
+    if (cnt >= 5) return 'v5';
+    if (cnt >= 4) return 'v4';
+    if (cnt >= 3) return 'v3';
+    if (cnt >= 2) return 'v2';
+    if (cnt >= 1) return 'v1';
     return '';
   };
 
   let hmHtml = '';
-  if(THEATER_ZONES.length === 0) {
-      hmHtml = '<div style="padding:40px; text-align:center; color:var(--txt4);">좌석 정보가 아직 등록되지 않았습니다.</div>';
+  if (THEATER_ZONES.length === 0) {
+    hmHtml = '<div style="padding:40px; text-align:center; color:var(--txt4);">좌석 정보가 아직 등록되지 않았습니다.</div>';
   } else {
-    THEATER_ZONES.forEach(z => { 
+    THEATER_ZONES.forEach(z => {
       hmHtml += `<div style="margin-bottom:20px; width:100%; background:var(--bg2); padding:16px 0; border-radius:8px; border:1px solid var(--brd);">`;
       hmHtml += `<div style="font-size:13px; font-weight:800; color:var(--txt); margin-bottom:12px; padding:0 16px;">${z.name}</div>`;
-      
+
       hmHtml += `<div class="mini-hm-container">`;
       hmHtml += `<div class="hm-inner">`;
       hmHtml += `<div class="zone-col">`;
-      
+
       z.rows.forEach(rowInfo => {
         hmHtml += `<div class="seat-row"><div class="row-label">${rowInfo.id}</div>`;
         rowInfo.map.forEach(colObj => {
           if (colObj === 'a') {
-             hmHtml += `<div class="seat-aisle"></div>`;
+            hmHtml += `<div class="seat-aisle"></div>`;
           } else if (colObj === 'h') {
-             hmHtml += `<div class="seat-half"></div>`;
+            hmHtml += `<div class="seat-half"></div>`;
           } else if (colObj === null) {
-             hmHtml += `<div class="seat-cell hidden"></div>`;
+            hmHtml += `<div class="seat-cell hidden"></div>`;
           } else {
-             const k = `${z.name}-${colObj.b}-${rowInfo.id}-${colObj.n}`;
-             const cnt = seatMap[k] || 0;
-             const tooltipText = `${z.name} ${colObj.b} ${rowInfo.id}열 ${colObj.n}번<br>관람: ${cnt}회`;
-             hmHtml += `<div class="seat-cell ${getHeatClass(cnt)}" 
-                            onmouseenter="showSeatTooltip(event, '${tooltipText}')" 
-                            onmouseleave="hideSeatTooltip()" 
-                            onclick="openSeatHistoryModal('${z.name}', '${colObj.b}', '${rowInfo.id}', '${colObj.n}')"></div>`;
+            const k = `${z.name}-${colObj.b}-${rowInfo.id}-${colObj.n}`;
+            const cnt = seatMap[k] || 0;
+            const tooltipText = `${z.name} ${rowInfo.id}열 ${colObj.n}번<br>관람: ${cnt}회`;
+            hmHtml += `<div class="seat-cell ${getHeatClass(cnt)}"
+                             onmouseenter="showSeatTooltip(event, '${tooltipText}')"
+                             onmouseleave="hideSeatTooltip()"
+                             onclick="openSeatHistoryModal('${z.name}', '${colObj.b}', '${rowInfo.id}', '${colObj.n}')"></div>`;
           }
         });
         hmHtml += `</div>`;
       });
-      hmHtml += `</div></div></div></div>`; 
+      hmHtml += `</div></div></div></div>`;
     });
   }
-  
+
   document.getElementById('heatmap-container').innerHTML = hmHtml;
 }
 
@@ -1494,15 +1445,15 @@ function exportData() {
 
 function importData(e) {
   const file = e.target.files[0];
-  if(!file) return;
+  if (!file) return;
   const reader = new FileReader();
   reader.onload = ev => {
     try {
       const data = JSON.parse(ev.target.result);
-      if(data.records) {
-        if(confirm("현재 데이터를 덮어쓰시겠습니까?")) { state = data; saveState(); location.reload(); }
+      if (data.records) {
+        if (confirm("현재 데이터를 덮어쓰시겠습니까?")) { state = data; saveState(); location.reload(); }
       } else { alert("올바른 백업 파일이 아닙니다."); }
-    } catch(err) { alert("파일 읽기 오류"); }
+    } catch (err) { alert("파일 읽기 오류"); }
   };
   reader.readAsText(file); e.target.value = '';
 }
@@ -1513,12 +1464,12 @@ function importData(e) {
 window.onload = () => {
   initRecordForm();
   loadState();
-  
+
   fetchSchedule(false);
   fetchEvents(false);
   renderCalendar();
-  
-  switchTab('record', document.querySelector('.tab-btn')); 
+
+  switchTab('record', document.querySelector('.tab-btn'));
 };
 </script>
 
