@@ -143,6 +143,8 @@ table.record-tb { width:max-content; min-width:100%; border-collapse:separate; b
 .mini-seat-cell { width:12px; height:12px; background:var(--bg4); border-radius:2px; flex-shrink:0; border:1px solid transparent; cursor:pointer; }
 .mini-seat-aisle { width:8px; flex-shrink:0; }
 .mini-seat-half { width:5px; height:12px; flex-shrink:0; pointer-events:none; }
+.seat-row.gap-before { margin-top:34px; }
+.mini-seat-row.gap-before { margin-top:28px; }
 .mini-row-label { font-size:8px; width:14px; text-align:center; color:var(--txt4); margin-right:4px; line-height:10px; font-weight:600;}
 
 .seat-cell.v1 { background:var(--seat1); border-color:var(--seat1); }
@@ -500,9 +502,10 @@ const THEATER_ZONES = [
         const isOdd = rd.id % 2 === 1;
         const centerSeats = isOdd ? range(16,31) : range(16,32);
         const lead = isOdd ? ['h'] : [];
-        let C = [...lead, ...mapToBlock(centerSeats, 'B구역')];
+        // 홀수열은 앞뒤에 반칸을 둬서 짝수열(17칸)과 폭을 맞춘다
+        let C = [...lead, ...mapToBlock(centerSeats, 'B구역'), ...lead];
         let R = mapToBlock(padRight(rd.right, 15), 'C구역');
-        rows.push({ id: String(rd.id), map: [...L, 'a', ...C, 'a', ...R] });
+        rows.push({ id: String(rd.id), gapBefore: rd.id === 8, map: [...L, 'a', ...C, 'a', ...R] });
       });
       return rows;
     })()
@@ -520,21 +523,21 @@ const THEATER_ZONES = [
         { id: 3,  left: range(1,15), right: range(32,46) },
         { id: 4,  left: range(1,15), right: range(32,46) },
         { id: 5,  left: range(1,15), right: range(32,46) },
-        { id: 6,  left: range(3,15), right: range(32,46) },
+        { id: 6,  left: range(3,15), right: range(32,44) },
         { id: 7,  left: range(3,15), right: range(32,44) },
         { id: 8,  left: range(3,15), right: range(32,44) },
         { id: 9,  left: range(3,15), right: range(32,44) },
-        { id: 10, left: range(1,15), right: range(32,44) }
+        { id: 10, left: range(1,15), right: range(32,46) }
       ];
       rowsData.forEach(rd => {
         let L = mapToBlock(padLeft(rd.left, 15), 'A구역');
         let R = mapToBlock(padRight(rd.right, 15), 'C구역');
-        let lead, seats;
-        if (rd.id <= 5)      { lead = [];            seats = range(16,31); }
-        else if (rd.id === 6) { lead = [null, 'h'];   seats = range(16,29); }
-        else if (rd.id === 7) { lead = [null, 'h'];   seats = range(16,28); }
-        else                  { lead = [null, null];  seats = range(16,28); } // 8,9,10
-        let C = [...lead, ...mapToBlock(seats, 'B구역')];
+        let lead, seats, tail;   // 중앙 블록을 모든 열에서 16칸 폭으로 맞춤
+        if (rd.id <= 5)       { lead = [];           seats = range(16,31); tail = []; }
+        else if (rd.id === 6) { lead = [null, 'h'];  seats = range(16,29); tail = ['h']; }
+        else if (rd.id === 7) { lead = [null, 'h'];  seats = range(16,28); tail = [null, 'h']; }
+        else                  { lead = [null, null]; seats = range(16,28); tail = [null]; }
+        let C = [...lead, ...mapToBlock(seats, 'B구역'), ...tail];
         rows.push({ id: String(rd.id), map: [...L, 'a', ...C, 'a', ...R] });
       });
       return rows;
@@ -551,8 +554,8 @@ const THEATER_ZONES = [
         { id: 1, left: range(2,16), center: range(17,32),   right: range(33,47) },
         { id: 2, left: range(2,16), center: range(17,32),   right: range(33,47) },
         { id: 3, left: range(5,16), center: range(17,32),   right: range(33,44) },
-        { id: 4, left: range(1,16), center: range(17,32),   right: range(33,47) },
-        { id: 5, left: range(1,16), center: range(17,32),   right: range(33,47) },
+        { id: 4, left: range(2,16), center: range(17,32), right: range(33,47) },
+        { id: 5, left: range(2,16), center: range(17,32), right: range(33,47) },
         { id: 6, left: range(1,16), center: row6Center,     right: range(33,48) }
       ];
       rowsData.forEach(rd => {
@@ -1019,8 +1022,8 @@ function renderMiniMap(selZone, selBlock, selRow, selNum) {
     hmHtml += `<div class="hm-inner">`;
     hmHtml += `<div class="zone-col" style="gap:2px;">`;
 
-    z.rows.forEach(rowInfo => {
-      hmHtml += `<div class="mini-seat-row"><div class="mini-row-label">${rowInfo.id}</div>`;
+        z.rows.forEach(rowInfo => {
+      hmHtml += `<div class="mini-seat-row ${rowInfo.gapBefore ? 'gap-before' : ''}"><div class="mini-row-label">${rowInfo.id}</div>`;
       rowInfo.map.forEach(colObj => {
         if (colObj === 'a') {
           hmHtml += `<div class="mini-seat-aisle"></div>`;
@@ -1368,7 +1371,7 @@ function renderSeatStats() {
       hmHtml += `<div class="zone-col">`;
 
       z.rows.forEach(rowInfo => {
-        hmHtml += `<div class="seat-row"><div class="row-label">${rowInfo.id}</div>`;
+        hmHtml += `<div class="seat-row ${rowInfo.gapBefore ? 'gap-before' : ''}"><div class="row-label">${rowInfo.id}</div>`;
         rowInfo.map.forEach(colObj => {
           if (colObj === 'a') {
             hmHtml += `<div class="seat-aisle"></div>`;
